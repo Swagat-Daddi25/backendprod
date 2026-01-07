@@ -3,9 +3,25 @@ let finalproducts = require("../repository/product.repo");
 let getallproducts = async () => {
   return await finalproducts.fetchproducts();
 };
+// let getoneproduct = async (data) => {
+//   return await finalproducts.findproduct(data);
+// };
 
 let createallproducts = async ({ title, price, image }) => {
   return await finalproducts.createproducts({ title, price, image });
 };
 
-module.exports = { getallproducts, createallproducts };
+let deletetheproduct = async (id) => {
+  return await finalproducts.deleteproducts(id);
+};
+
+let updateproducts = async (id, payload) => {
+  return await finalproducts.updateproducts(id, payload);
+};
+module.exports = {
+  getallproducts,
+  createallproducts,
+  deletetheproduct,
+  updateproducts,
+  // getoneproduct,
+};

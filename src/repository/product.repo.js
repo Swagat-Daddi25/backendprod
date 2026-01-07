@@ -1,9 +1,27 @@
 let products = require("../models/product.model");
-let fetchproducts = async () => {
+const fetchproducts = async () => {
   return await products.find();
 };
-let createproducts = (payload) => {
-  return products.create(payload);
+
+// const findproduct = async (data) => {
+//   return await products.findOne(data);
+// };
+
+let createproducts = async (payload) => {
+  return await products.create(payload);
 };
 
-module.exports = { fetchproducts, createproducts };
+const deleteproducts = async (id) => {
+  return await products.findByIdAndDelete(id);
+};
+
+const updateproducts = async (id, payload) => {
+  return await products.findByIdAndUpdate(id, payload);
+};
+module.exports = {
+  fetchproducts,
+  createproducts,
+  deleteproducts,
+  updateproducts,
+  // findproduct,
+};
